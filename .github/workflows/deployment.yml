@@ -1,0 +1,20 @@
+name: Deploy Project
+on:
+  pull_request:
+    types: opened
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Output event data
+        run: echo "${{ toJSON(github.event)}}"
+      - name: Get Code
+        uses: actions/checkout@v5
+      - name: Install dependecies
+        run: npm ci
+      - name: Build Project
+        run: npm run build
+      - name: Deploy Project
+        run: echo "Deploying Project..."
